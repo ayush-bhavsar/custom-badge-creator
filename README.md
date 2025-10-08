@@ -45,6 +45,7 @@ npm run dev
 
 4. Open your browser and navigate to `http://localhost:5173`
 
+
 ## 🎯 Usage
 
 1. **Enter Badge Text**: Add your label (e.g., "Build", "Version") and value (e.g., "Passing", "v1.0.0")
