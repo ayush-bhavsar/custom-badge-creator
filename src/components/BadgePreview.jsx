@@ -40,15 +40,25 @@ function BadgePreview({ config, isDark }) {
 
   return (
     <motion.div
-      className={`p-6 rounded-lg shadow-xl ${
-        isDark ? 'bg-gray-800' : 'bg-white'
+      className={`p-8 rounded-2xl shadow-2xl backdrop-blur-sm border ${
+        isDark 
+          ? 'bg-gray-800/50 border-gray-700/50' 
+          : 'bg-white/80 border-gray-200'
       }`}
+      whileHover={{ scale: 1.01 }}
+      transition={{ duration: 0.2 }}
     >
-      <h2 className="text-2xl font-semibold mb-6">Live Preview</h2>
+      <h2 className={`text-2xl font-semibold mb-6 ${
+        isDark ? 'text-white' : 'text-gray-900'
+      }`}>
+        Live Preview
+      </h2>
 
       {/* Badge Preview */}
-      <div className={`p-8 rounded-lg mb-6 flex items-center justify-center ${
-        isDark ? 'bg-gray-900' : 'bg-gray-100'
+      <div className={`p-8 rounded-xl mb-6 flex items-center justify-center min-h-[120px] border ${
+        isDark 
+          ? 'bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700' 
+          : 'bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200'
       }`}>
         <motion.img
           key={badgeUrl}
@@ -57,32 +67,36 @@ function BadgePreview({ config, isDark }) {
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-          className="max-w-full"
+          className="max-w-full drop-shadow-lg"
         />
       </div>
 
       {/* Badge URL */}
       <div className="mb-4">
-        <label className="block text-sm font-medium mb-2">Badge URL</label>
+        <label className={`block text-sm font-medium mb-2 ${
+          isDark ? 'text-gray-200' : 'text-gray-700'
+        }`}>
+          Badge URL
+        </label>
         <div className="flex gap-2">
           <input
             type="text"
             value={badgeUrl}
             readOnly
-            className={`flex-1 px-4 py-2 rounded-lg border font-mono text-sm ${
+            className={`flex-1 px-4 py-2.5 rounded-lg border font-mono text-sm ${
               isDark
-                ? 'bg-gray-700 border-gray-600'
-                : 'bg-gray-50 border-gray-300'
+                ? 'bg-gray-700/50 border-gray-600 text-gray-200'
+                : 'bg-gray-50 border-gray-300 text-gray-700'
             }`}
           />
           <button
             onClick={() => copyToClipboard(badgeUrl, 'url')}
-            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+            className={`px-4 py-2.5 rounded-lg font-medium transition-all transform hover:scale-105 ${
               copied === 'url'
-                ? 'bg-green-500 text-white'
+                ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
                 : isDark
-                ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                : 'bg-blue-500 hover:bg-blue-600 text-white'
+                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white'
+                : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
             }`}
           >
             {copied === 'url' ? '✓ Copied!' : 'Copy'}
@@ -92,25 +106,29 @@ function BadgePreview({ config, isDark }) {
 
       {/* Markdown Code */}
       <div className="mb-4">
-        <label className="block text-sm font-medium mb-2">Markdown</label>
+        <label className={`block text-sm font-medium mb-2 ${
+          isDark ? 'text-gray-200' : 'text-gray-700'
+        }`}>
+          Markdown
+        </label>
         <div className="flex gap-2">
           <div
-            className={`flex-1 px-4 py-2 rounded-lg border font-mono text-sm overflow-x-auto ${
+            className={`flex-1 px-4 py-2.5 rounded-lg border font-mono text-sm overflow-x-auto ${
               isDark
-                ? 'bg-gray-700 border-gray-600'
-                : 'bg-gray-50 border-gray-300'
+                ? 'bg-gray-700/50 border-gray-600 text-gray-200'
+                : 'bg-gray-50 border-gray-300 text-gray-700'
             }`}
           >
             {markdownCode}
           </div>
           <button
             onClick={() => copyToClipboard(markdownCode, 'markdown')}
-            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+            className={`px-4 py-2.5 rounded-lg font-medium transition-all transform hover:scale-105 ${
               copied === 'markdown'
-                ? 'bg-green-500 text-white'
+                ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
                 : isDark
-                ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                : 'bg-blue-500 hover:bg-blue-600 text-white'
+                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white'
+                : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
             }`}
           >
             {copied === 'markdown' ? '✓' : 'Copy'}
@@ -120,25 +138,29 @@ function BadgePreview({ config, isDark }) {
 
       {/* HTML Code */}
       <div className="mb-4">
-        <label className="block text-sm font-medium mb-2">HTML</label>
+        <label className={`block text-sm font-medium mb-2 ${
+          isDark ? 'text-gray-200' : 'text-gray-700'
+        }`}>
+          HTML
+        </label>
         <div className="flex gap-2">
           <div
-            className={`flex-1 px-4 py-2 rounded-lg border font-mono text-sm overflow-x-auto ${
+            className={`flex-1 px-4 py-2.5 rounded-lg border font-mono text-sm overflow-x-auto ${
               isDark
-                ? 'bg-gray-700 border-gray-600'
-                : 'bg-gray-50 border-gray-300'
+                ? 'bg-gray-700/50 border-gray-600 text-gray-200'
+                : 'bg-gray-50 border-gray-300 text-gray-700'
             }`}
           >
             {htmlCode}
           </div>
           <button
             onClick={() => copyToClipboard(htmlCode, 'html')}
-            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+            className={`px-4 py-2.5 rounded-lg font-medium transition-all transform hover:scale-105 ${
               copied === 'html'
-                ? 'bg-green-500 text-white'
+                ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
                 : isDark
-                ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                : 'bg-blue-500 hover:bg-blue-600 text-white'
+                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white'
+                : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
             }`}
           >
             {copied === 'html' ? '✓' : 'Copy'}
@@ -147,13 +169,15 @@ function BadgePreview({ config, isDark }) {
       </div>
 
       {/* Usage Tips */}
-      <div className={`mt-6 p-4 rounded-lg ${
-        isDark ? 'bg-gray-700' : 'bg-blue-50'
+      <div className={`mt-6 p-4 rounded-xl border ${
+        isDark 
+          ? 'bg-gradient-to-br from-blue-900/20 to-purple-900/20 border-blue-800/30' 
+          : 'bg-gradient-to-br from-blue-50 to-purple-50 border-blue-200'
       }`}>
         <h3 className={`font-semibold mb-2 ${
-          isDark ? 'text-blue-400' : 'text-blue-900'
+          isDark ? 'text-blue-300' : 'text-blue-900'
         }`}>
-          💡 Quick Tips
+          Quick Tips
         </h3>
         <ul className={`text-sm space-y-1 ${
           isDark ? 'text-gray-300' : 'text-gray-700'
@@ -161,7 +185,7 @@ function BadgePreview({ config, isDark }) {
           <li>• Use the Markdown code in your README.md files</li>
           <li>• Named colors: red, blue, green, yellow, orange, etc.</li>
           <li>• Hex colors: Remove the # symbol (e.g., ff6b6b)</li>
-          <li>• Find more logos at <a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer" className="underline">simpleicons.org</a></li>
+          <li>• Find more logos at <a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer" className={`underline ${isDark ? 'text-blue-400 hover:text-blue-300' : 'text-blue-600 hover:text-blue-700'}`}>simpleicons.org</a></li>
         </ul>
       </div>
     </motion.div>
