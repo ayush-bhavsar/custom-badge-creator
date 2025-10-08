@@ -1,0 +1,171 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+
+function BadgePreview({ config, isDark }) {
+  const [copied, setCopied] = useState(false);
+
+  // Generate badge URL
+  const generateBadgeUrl = () => {
+    const { label, value, color, labelColor, style, logo, logoColor } = config;
+    let url = `https://img.shields.io/badge/${encodeURIComponent(label)}-${encodeURIComponent(value)}-${color}`;
+    
+    const params = new URLSearchParams();
+    if (style && style !== 'flat') params.append('style', style);
+    if (labelColor && labelColor !== '555') params.append('labelColor', labelColor);
+    if (logo) params.append('logo', logo);
+    if (logoColor && logoColor !== 'white') params.append('logoColor', logoColor);
+    
+    const queryString = params.toString();
+    return queryString ? `${url}?${queryString}` : url;
+  };
+
+  const badgeUrl = generateBadgeUrl();
+
+  // Generate Markdown
+  const markdownCode = `![${config.label}](${badgeUrl})`;
+
+  // Generate HTML
+  const htmlCode = `<img src="${badgeUrl}" alt="${config.label}" />`;
+
+  // Copy to clipboard
+  const copyToClipboard = async (text, type) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(type);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  };
+
+  return (
+    <motion.div
+      className={`p-6 rounded-lg shadow-xl ${
+        isDark ? 'bg-gray-800' : 'bg-white'
+      }`}
+    >
+      <h2 className="text-2xl font-semibold mb-6">Live Preview</h2>
+
+      {/* Badge Preview */}
+      <div className={`p-8 rounded-lg mb-6 flex items-center justify-center ${
+        isDark ? 'bg-gray-900' : 'bg-gray-100'
+      }`}>
+        <motion.img
+          key={badgeUrl}
+          src={badgeUrl}
+          alt="Badge Preview"
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+          className="max-w-full"
+        />
+      </div>
+
+      {/* Badge URL */}
+      <div className="mb-4">
+        <label className="block text-sm font-medium mb-2">Badge URL</label>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={badgeUrl}
+            readOnly
+            className={`flex-1 px-4 py-2 rounded-lg border font-mono text-sm ${
+              isDark
+                ? 'bg-gray-700 border-gray-600'
+                : 'bg-gray-50 border-gray-300'
+            }`}
+          />
+          <button
+            onClick={() => copyToClipboard(badgeUrl, 'url')}
+            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+              copied === 'url'
+                ? 'bg-green-500 text-white'
+                : isDark
+                ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                : 'bg-blue-500 hover:bg-blue-600 text-white'
+            }`}
+          >
+            {copied === 'url' ? '✓ Copied!' : 'Copy'}
+          </button>
+        </div>
+      </div>
+
+      {/* Markdown Code */}
+      <div className="mb-4">
+        <label className="block text-sm font-medium mb-2">Markdown</label>
+        <div className="flex gap-2">
+          <div
+            className={`flex-1 px-4 py-2 rounded-lg border font-mono text-sm overflow-x-auto ${
+              isDark
+                ? 'bg-gray-700 border-gray-600'
+                : 'bg-gray-50 border-gray-300'
+            }`}
+          >
+            {markdownCode}
+          </div>
+          <button
+            onClick={() => copyToClipboard(markdownCode, 'markdown')}
+            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+              copied === 'markdown'
+                ? 'bg-green-500 text-white'
+                : isDark
+                ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                : 'bg-blue-500 hover:bg-blue-600 text-white'
+            }`}
+          >
+            {copied === 'markdown' ? '✓' : 'Copy'}
+          </button>
+        </div>
+      </div>
+
+      {/* HTML Code */}
+      <div className="mb-4">
+        <label className="block text-sm font-medium mb-2">HTML</label>
+        <div className="flex gap-2">
+          <div
+            className={`flex-1 px-4 py-2 rounded-lg border font-mono text-sm overflow-x-auto ${
+              isDark
+                ? 'bg-gray-700 border-gray-600'
+                : 'bg-gray-50 border-gray-300'
+            }`}
+          >
+            {htmlCode}
+          </div>
+          <button
+            onClick={() => copyToClipboard(htmlCode, 'html')}
+            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+              copied === 'html'
+                ? 'bg-green-500 text-white'
+                : isDark
+                ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                : 'bg-blue-500 hover:bg-blue-600 text-white'
+            }`}
+          >
+            {copied === 'html' ? '✓' : 'Copy'}
+          </button>
+        </div>
+      </div>
+
+      {/* Usage Tips */}
+      <div className={`mt-6 p-4 rounded-lg ${
+        isDark ? 'bg-gray-700' : 'bg-blue-50'
+      }`}>
+        <h3 className={`font-semibold mb-2 ${
+          isDark ? 'text-blue-400' : 'text-blue-900'
+        }`}>
+          💡 Quick Tips
+        </h3>
+        <ul className={`text-sm space-y-1 ${
+          isDark ? 'text-gray-300' : 'text-gray-700'
+        }`}>
+          <li>• Use the Markdown code in your README.md files</li>
+          <li>• Named colors: red, blue, green, yellow, orange, etc.</li>
+          <li>• Hex colors: Remove the # symbol (e.g., ff6b6b)</li>
+          <li>• Find more logos at <a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer" className="underline">simpleicons.org</a></li>
+        </ul>
+      </div>
+    </motion.div>
+  );
+}
+
+export default BadgePreview;
