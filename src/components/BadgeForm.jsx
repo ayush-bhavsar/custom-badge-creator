@@ -43,18 +43,18 @@ function BadgeForm({ config, onChange, isDark }) {
       </h2>
 
       {/* Presets */}
-      <div className="mb-6">
-        <label className={`block text-sm font-medium mb-3 ${
+      <div className="mb-10">
+        <label className={`block text-sm font-medium mb-4 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Quick Presets
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3">
           {presets.map((preset, idx) => (
             <button
               key={idx}
               onClick={() => applyPreset(preset)}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all transform hover:scale-105 ${
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all transform hover:scale-105 ${
                 isDark
                   ? 'bg-gradient-to-r from-gray-700 to-gray-600 hover:from-gray-600 hover:to-gray-500 text-white'
                   : 'bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-800'
@@ -67,8 +67,8 @@ function BadgeForm({ config, onChange, isDark }) {
       </div>
 
       {/* Label Input */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-8">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Label Text
@@ -78,7 +78,7 @@ function BadgeForm({ config, onChange, isDark }) {
           value={config.label}
           onChange={(e) => handleChange('label', e.target.value)}
           placeholder="e.g., Build, Version"
-          className={`w-full px-4 py-2.5 rounded-lg border transition-all ${
+          className={`w-full px-4 py-3 rounded-lg border transition-all ${
             isDark
               ? 'bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-400 focus:bg-gray-700'
               : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:bg-gray-50'
@@ -87,8 +87,8 @@ function BadgeForm({ config, onChange, isDark }) {
       </div>
 
       {/* Value Input */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-8">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Value Text
@@ -98,7 +98,7 @@ function BadgeForm({ config, onChange, isDark }) {
           value={config.value}
           onChange={(e) => handleChange('value', e.target.value)}
           placeholder="e.g., Passing, v1.0.0"
-          className={`w-full px-4 py-2.5 rounded-lg border transition-all ${
+          className={`w-full px-4 py-3 rounded-lg border transition-all ${
             isDark
               ? 'bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-400 focus:bg-gray-700'
               : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:bg-gray-50'
@@ -107,9 +107,9 @@ function BadgeForm({ config, onChange, isDark }) {
       </div>
 
       {/* Colors Row */}
-      <div className="grid grid-cols-2 gap-4 mb-4">
+      <div className="grid grid-cols-2 gap-4 mb-8">
         <div>
-          <label className={`block text-sm font-medium mb-2 ${
+          <label className={`block text-sm font-medium mb-3 ${
             isDark ? 'text-gray-200' : 'text-gray-700'
           }`}>
             Badge Color
@@ -120,7 +120,7 @@ function BadgeForm({ config, onChange, isDark }) {
               value={config.color}
               onChange={(e) => handleChange('color', e.target.value)}
               placeholder="4c1 or blue"
-              className={`flex-1 px-4 py-2.5 rounded-lg border transition-all ${
+              className={`flex-1 px-4 py-3 rounded-lg border transition-all ${
                 isDark
                   ? 'bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-400 focus:bg-gray-700'
                   : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:bg-gray-50'
@@ -130,12 +130,12 @@ function BadgeForm({ config, onChange, isDark }) {
               type="color"
               value={`#${config.color.replace('#', '')}`}
               onChange={(e) => handleChange('color', e.target.value.slice(1))}
-              className="w-12 h-[42px] rounded-lg cursor-pointer border-2 border-gray-300"
+              className="w-14 h-[50px] rounded-lg cursor-pointer border-2 border-gray-300"
             />
           </div>
         </div>
         <div>
-          <label className={`block text-sm font-medium mb-2 ${
+          <label className={`block text-sm font-medium mb-3 ${
             isDark ? 'text-gray-200' : 'text-gray-700'
           }`}>
             Label Color
@@ -146,7 +146,7 @@ function BadgeForm({ config, onChange, isDark }) {
               value={config.labelColor}
               onChange={(e) => handleChange('labelColor', e.target.value)}
               placeholder="555"
-              className={`flex-1 px-4 py-2.5 rounded-lg border transition-all ${
+              className={`flex-1 px-4 py-3 rounded-lg border transition-all ${
                 isDark
                   ? 'bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-400 focus:bg-gray-700'
                   : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:bg-gray-50'
@@ -156,15 +156,15 @@ function BadgeForm({ config, onChange, isDark }) {
               type="color"
               value={`#${config.labelColor.replace('#', '')}`}
               onChange={(e) => handleChange('labelColor', e.target.value.slice(1))}
-              className="w-12 h-[42px] rounded-lg cursor-pointer border-2 border-gray-300"
+              className="w-14 h-[50px] rounded-lg cursor-pointer border-2 border-gray-300"
             />
           </div>
         </div>
       </div>
 
       {/* Style Select */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-8">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Badge Style
@@ -172,7 +172,7 @@ function BadgeForm({ config, onChange, isDark }) {
         <select
           value={config.style}
           onChange={(e) => handleChange('style', e.target.value)}
-          className={`w-full px-4 py-2.5 rounded-lg border transition-all ${
+          className={`w-full px-4 py-3 rounded-lg border transition-all ${
             isDark
               ? 'bg-gray-700/50 border-gray-600 text-white focus:border-blue-400 focus:bg-gray-700'
               : 'bg-white border-gray-300 text-gray-900 focus:border-blue-500 focus:bg-gray-50'
@@ -187,8 +187,8 @@ function BadgeForm({ config, onChange, isDark }) {
       </div>
 
       {/* Logo/Icon */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-8">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Logo (Simple Icons slug)
@@ -198,18 +198,17 @@ function BadgeForm({ config, onChange, isDark }) {
           value={config.logo}
           onChange={(e) => handleChange('logo', e.target.value)}
           placeholder="e.g., github, npm, react"
-          className={`w-full px-4 py-2.5 rounded-lg border transition-all ${
+          className={`w-full px-4 py-3 rounded-lg border transition-all ${
             isDark
               ? 'bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-400 focus:bg-gray-700'
               : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:bg-gray-50'
           } focus:outline-none focus:ring-2 focus:ring-blue-500/20`}
         />
-        <div className="mt-2 flex flex-wrap gap-1">
-          {popularLogos.map((logo) => (
+        <div className="mt-3 flex flex-wrap gap-2">{popularLogos.map((logo) => (
             <button
               key={logo}
               onClick={() => handleChange('logo', logo)}
-              className={`px-2 py-1 text-xs rounded transition-all transform hover:scale-105 ${
+              className={`px-3 py-1.5 text-xs rounded-lg transition-all transform hover:scale-105 ${
                 isDark
                   ? 'bg-gray-700 hover:bg-gray-600 text-gray-200'
                   : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
@@ -222,8 +221,8 @@ function BadgeForm({ config, onChange, isDark }) {
       </div>
 
       {/* Logo Color */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-0">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Logo Color
@@ -233,7 +232,7 @@ function BadgeForm({ config, onChange, isDark }) {
           value={config.logoColor}
           onChange={(e) => handleChange('logoColor', e.target.value)}
           placeholder="white"
-          className={`w-full px-4 py-2.5 rounded-lg border transition-all ${
+          className={`w-full px-4 py-3 rounded-lg border transition-all ${
             isDark
               ? 'bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-400 focus:bg-gray-700'
               : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:bg-gray-50'

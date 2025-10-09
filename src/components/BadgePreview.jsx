@@ -55,7 +55,7 @@ function BadgePreview({ config, isDark }) {
       </h2>
 
       {/* Badge Preview */}
-      <div className={`p-8 rounded-xl mb-6 flex items-center justify-center min-h-[120px] border ${
+      <div className={`p-10 rounded-xl mb-8 flex items-center justify-center min-h-[140px] border ${
         isDark 
           ? 'bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700' 
           : 'bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200'
@@ -72,18 +72,18 @@ function BadgePreview({ config, isDark }) {
       </div>
 
       {/* Badge URL */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-8">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Badge URL
         </label>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <input
             type="text"
             value={badgeUrl}
             readOnly
-            className={`flex-1 px-4 py-2.5 rounded-lg border font-mono text-sm ${
+            className={`flex-1 px-4 py-3 rounded-lg border font-mono text-sm ${
               isDark
                 ? 'bg-gray-700/50 border-gray-600 text-gray-200'
                 : 'bg-gray-50 border-gray-300 text-gray-700'
@@ -91,7 +91,7 @@ function BadgePreview({ config, isDark }) {
           />
           <button
             onClick={() => copyToClipboard(badgeUrl, 'url')}
-            className={`px-4 py-2.5 rounded-lg font-medium transition-all transform hover:scale-105 ${
+            className={`px-5 py-3 rounded-lg font-medium transition-all transform hover:scale-105 whitespace-nowrap ${
               copied === 'url'
                 ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
                 : isDark
@@ -105,15 +105,15 @@ function BadgePreview({ config, isDark }) {
       </div>
 
       {/* Markdown Code */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-8">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           Markdown
         </label>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <div
-            className={`flex-1 px-4 py-2.5 rounded-lg border font-mono text-sm overflow-x-auto ${
+            className={`flex-1 px-4 py-3 rounded-lg border font-mono text-sm overflow-x-auto ${
               isDark
                 ? 'bg-gray-700/50 border-gray-600 text-gray-200'
                 : 'bg-gray-50 border-gray-300 text-gray-700'
@@ -123,7 +123,7 @@ function BadgePreview({ config, isDark }) {
           </div>
           <button
             onClick={() => copyToClipboard(markdownCode, 'markdown')}
-            className={`px-4 py-2.5 rounded-lg font-medium transition-all transform hover:scale-105 ${
+            className={`px-5 py-3 rounded-lg font-medium transition-all transform hover:scale-105 ${
               copied === 'markdown'
                 ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
                 : isDark
@@ -137,15 +137,15 @@ function BadgePreview({ config, isDark }) {
       </div>
 
       {/* HTML Code */}
-      <div className="mb-4">
-        <label className={`block text-sm font-medium mb-2 ${
+      <div className="mb-10">
+        <label className={`block text-sm font-medium mb-3 ${
           isDark ? 'text-gray-200' : 'text-gray-700'
         }`}>
           HTML
         </label>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <div
-            className={`flex-1 px-4 py-2.5 rounded-lg border font-mono text-sm overflow-x-auto ${
+            className={`flex-1 px-4 py-3 rounded-lg border font-mono text-sm overflow-x-auto ${
               isDark
                 ? 'bg-gray-700/50 border-gray-600 text-gray-200'
                 : 'bg-gray-50 border-gray-300 text-gray-700'
@@ -155,7 +155,7 @@ function BadgePreview({ config, isDark }) {
           </div>
           <button
             onClick={() => copyToClipboard(htmlCode, 'html')}
-            className={`px-4 py-2.5 rounded-lg font-medium transition-all transform hover:scale-105 ${
+            className={`px-5 py-3 rounded-lg font-medium transition-all transform hover:scale-105 ${
               copied === 'html'
                 ? 'bg-gradient-to-r from-green-500 to-green-600 text-white'
                 : isDark
